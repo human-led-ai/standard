@@ -26,6 +26,7 @@ This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles a
 
 - [Planning (PLAN)](#planning-plan)
   - [PLN-01 - Planning and Research](#pln-01---planning-and-research)
+  - [PLN-02 - Planning for Quality](#pln-02---planning-for-quality)
 - [Implementation (DO)](#implementation-do)
 - [Testing (CHECK)](#testing-check)
   - [TST-01 - Operating Systems and Platforms](#tst-01---operating-systems-and-platforms)
@@ -34,6 +35,8 @@ This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles a
   - [TST-04 - Performance, Scalability and Stress Testing](#tst-04---performance-scalability-and-stress-testing)
   - [TST-05 - Security Testing](#tst-05---security-testing)
 - [Improvement (ACT)](#improvement-act)
+  - [ACT-01 - Bug Fixing and User Reports](#act-01---bug-fixing-and-user-reports)
+  - [ACT-02 - Issue Template](#act-02---issue-template)
 
 ## Planning (PLAN)
 
@@ -69,6 +72,26 @@ The level of research should be proportional to the complexity and impact of the
 
 A working solution is not necessarily an appropriate solution. AI can generate functional code without fully understanding the context or long-term requirements of the software. Researching and evaluating alternatives helps prevent poor architectural decisions, performance issues and unnecessary technical debt, while ensuring that humans remain in control of implementation decisions.
 
+### PLN-02 - Planning for Quality
+
+**Objective**
+
+Reduce the risk of breaking existing features when adding or changing functionality.
+
+**Requirement**
+
+Before implementing a new feature or changing existing behaviour, developers must document which existing features could be affected, directly or indirectly, and plan how to verify each one. For changes to core functionality, developers must identify the risks to the features that depend on it and plan how to reduce those risks.
+
+**Implementation**
+
+Start with what the feature changes, then trace which parts of your app share the same data or depend on the same rules. Use what you find to plan the checks in [Testing (CHECK)](#testing-check). You can ask AI to help you spot dependencies and review its suggestions against your code and how people use your app.
+
+> I'm adding a way for staff to record book returns in my library app. A return updates the book's availability and the member's loan record. Help me trace which features use that information, including catalogue search, reservations and the member's loans page. What could break in each feature? Suggest ways to reduce those risks and checks I should plan before I start coding.
+
+**Rationale**
+
+A small change to a shared rule can cause several bugs in places that seem unrelated. AI may focus on the feature described in a prompt and miss dependencies elsewhere in the software.
+
 ## Implementation (DO)
 
 ## Testing (CHECK)
@@ -91,11 +114,15 @@ Developers can use AI to identify platform-specific code, potential compatibilit
 
 Physical devices, virtual machines, emulators or automated testing environments can be used to validate the results. AI predictions alone must not be considered evidence of compatibility.
 
-For example, a small library plans to support its web app on Windows with Edge, macOS with Safari and iOS with Safari. It expects 500 members, up to 20 using the app at once and a catalogue of 10,000 books. Searches should return within two seconds. Members can reserve books and view their own loans. Only staff can edit the catalogue.
+Say you're building a web app for a small library. You plan to support Edge on Windows and Safari on macOS and iOS. You expect 500 members, up to 20 using the app at once and a catalogue of 10,000 books. Searches should return within two seconds. Members can reserve books and view their own loans. Only staff can edit the catalogue.
 
 - **Platform compatibility.** On each supported setup, open the app and check that a member can find and reserve a book.
 - **Performance.** Use test data for 500 members and 10,000 books. Simulate 20 people using the app at once and check that searches return within two seconds.
 - **Security.** Use two test member accounts and a staff account. Check that each member can see their own loans, that other members' loans stay private, and that only the staff account can edit the catalogue.
+
+You can ask AI to draft a workflow for your platform checks.
+
+> My library app supports Edge on Windows and Safari on macOS and iOS. The main tasks are finding and reserving a book. Draft a GitHub Actions workflow that runs these checks on the supported setups where automation is available and reports results for each operating system and browser. List any setups the workflow cannot cover and explain how I can check them separately.
 
 **Rationale**
 
@@ -117,7 +144,9 @@ Developers must understand and review the tests to ensure that they validate the
 
 AI can help identify test scenarios, generate unit, integration and end-to-end tests, and identify gaps in existing test coverage.
 
-When using AI, developers should provide the expected software behaviour and requirements, rather than simply asking it to generate tests based on the existing code.
+Tell AI what your feature should do and which rules it needs to follow. Ask for tests you can run again after each change.
+
+> When a member reserves an available book in my app, one reservation should appear in their account. If the same member tries to reserve the book again, their account should still show exactly one reservation for that book. Write automated tests for both cases using my project's existing test tools. Draft a GitHub Actions workflow that runs the same tests on Windows and macOS and reports which platform each result came from.
 
 **Rationale**
 
@@ -131,11 +160,17 @@ Validate software behaviour and user experience through direct human interaction
 
 **Requirement**
 
-Developers must manually test new features and changes affecting software behaviour before releasing them. Manual testing must follow a documented checklist. Automated testing must not replace human validation.
+Before release, developers must manually test new or changed behaviour and **every existing feature the change could affect**. They must follow a documented checklist that covers direct and indirect effects, including those identified in [Planning (PLAN)](#planning-plan). Automated testing must not replace human validation.
 
 **Implementation**
 
 AI can help create and maintain a manual testing checklist by analysing requirements, code changes, affected functionality and potential edge cases.
+
+Describe what you want users to see and do in each affected feature, then ask AI to turn that into a checklist you can follow yourself.
+
+> I'm adding book returns to my library app. When staff record a return, the member's account should show the loan as returned and search should show the book as available. Reserving that book should show a confirmation and add one reservation to the member's account. A book that's still on loan should show as unavailable.
+>
+> Draft a manual checklist covering the staff return screen, the member's loans page, catalogue search and reservations. Include what to set up, what to click and what should appear on the screen, including after a refresh. Flag any other features I should check.
 
 Developers must review the checklist, personally execute the relevant tests and validate the results.
 
@@ -158,6 +193,12 @@ Testing must consider different workload sizes, concurrent operations and resour
 **Implementation**
 
 AI can help identify potential architectural bottlenecks, inefficient algorithms and resource-intensive operations. It can also generate benchmarking scripts, synthetic datasets, load tests and stress testing scenarios.
+
+If you don't have real usage data yet, ask AI to help create realistic test data and decide what to measure.
+
+> I expect my library app to serve 500 members, hold 10,000 books and handle up to 20 people using it at once. Search results should appear within two seconds. Help me generate realistic test data at that scale, including books that share an author. Suggest searches that return different numbers of results. Propose a test that measures search times with 20 active users and repeats the test with 30 to see what happens above the expected load.
+>
+> If I can't generate realistic data or run the full workload, show me how to use measurements from smaller test runs to estimate performance at the planned scale. Explain the assumptions, give a range and list what I still need to measure.
 
 Developers must execute the tests, measure actual performance and evaluate the results against the defined requirements. AI estimates must not replace real measurements.
 
@@ -187,6 +228,10 @@ Developers can combine AI-assisted analysis with established security testing me
 
 Where applicable, testing should cover authentication, authorization, input validation, data protection and resource exhaustion.
 
+Tell AI who should have access to what in your app, then ask for checks you can run with test accounts.
+
+> In my app, members can see only their own loans, and only staff can edit the catalogue. After a member signs out, the loans page should require them to sign in again. Draft security checks using two test member accounts, one staff account and sample loan records. Include cases that should be allowed and cases that should be denied, with the expected result for each.
+
 Developers must validate the findings. AI-based security reviews alone must not be considered sufficient evidence of software security.
 
 **Rationale**
@@ -194,3 +239,53 @@ Developers must validate the findings. AI-based security reviews alone must not 
 AI may generate functional code without properly considering its security implications. Combining AI-assisted analysis with established security testing methods and human validation reduces the risk of introducing vulnerabilities.
 
 ## Improvement (ACT)
+
+### ACT-01 - Bug Fixing and User Reports
+
+**Objective**
+
+Keep released software reliable by responding promptly to reported bugs.
+
+**Requirement**
+
+Developers must regularly review user reports in the project's issue tracker and keep those issues up to date. They must prioritise bug fixes over new features and address confirmed bugs promptly based on their severity and impact on users.
+
+Before applying a fix, developers must try to reproduce the reported bug themselves when possible and record the outcome or any limits in the issue tracker. Before marking a bug as fixed, a developer must personally verify the corrected behaviour and check affected features as described in [Testing (CHECK)](#testing-check). They must repeat the original steps when possible and record the verification results in the issue tracker.
+
+**Implementation**
+
+Start with the user's report in GitHub Issues or whichever tracker you use. Check what the user did, what they expected and what happened. Ask for any missing details you need to reproduce the bug. Once you've checked the report, you can ask AI to help find the cause, make a fix and suggest checks you can run yourself.
+
+> A user reports that a returned book still shows as unavailable in search after staff record its return. I followed their steps and saw the same result. The book should become available as soon as the return is saved. Help me find the cause and make a fix. List the steps I can repeat to verify the fix and flag other features that could be affected.
+
+**Rationale**
+
+Unresolved bugs make the features people already rely on less dependable. AI can misread incomplete reports, and a fix based on the wrong cause can leave the original bug in place.
+
+### ACT-02 - Issue Template
+
+**Objective**
+
+Make it easy for users to report a bug with enough detail for a developer to reproduce it.
+
+**Requirement**
+
+Developers must publish a bug report template where users file issues. The template must include a checklist that asks for the software version, relevant operating system and platform details, steps to reproduce the bug, and the expected and actual behaviour. It must also ask for relevant logs or other evidence when available.
+
+**Implementation**
+
+Share a checklist like this in GitHub Issues or whichever tracker you use. Adapt the questions to how people install and use your software.
+
+- [ ] **Software version.** Enter the version or build number you were using when you saw the bug.
+- [ ] **Operating system and platform.** Include the operating system and its version, plus the browser, device or installation method where relevant.
+- [ ] **Steps to reproduce.** List each step in order, including any setup or sample data needed. Say if it only happens sometimes.
+- [ ] **Expected and actual behaviour.** Describe what you expected and what happened. Include any error message.
+- [ ] **Logs or screenshots, if available.** Attach the relevant excerpt or screenshot after removing passwords, access tokens and personal information.
+
+You can ask AI to draft the template using the details you need to reproduce a bug yourself.
+
+> I maintain a self-hosted library app. To reproduce a bug, I need the app version, the browser and operating system versions, and whether the app runs in a container or directly on the host. Draft a short GitHub Issues template with a checklist. Ask for any setup needed, numbered steps, and what the user expected and saw. Include an optional field for a relevant log excerpt with sensitive details removed.
+
+**Rationale**
+
+The same steps can give different results across software versions or environments. Capturing those details in the first report reduces follow-up questions and helps you investigate sooner.
