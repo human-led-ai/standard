@@ -24,7 +24,7 @@ Code:
 This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles and requirements into four areas: Planning (PLAN), Implementation (DO), Testing (CHECK) and Improvement (ACT).
 
 - [Planning (PLAN)](#planning-plan)
-  - [PLN-01 - Planning and Research](#imp-01---planning-and-research)
+  - [PLN-01 - Planning and Research](#pln-01---planning-and-research)
 - [Implementation (DO)](#implementation-do)
 - [Testing (CHECK)](#testing-check)
   - [TST-01 - Operating Systems and Platforms](#tst-01---operating-systems-and-platforms)
