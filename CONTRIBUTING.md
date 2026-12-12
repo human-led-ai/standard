@@ -44,6 +44,8 @@ For example:
 
 Existing identifiers should not be changed or reused without a valid reason.
 
+In the body of the standard, link to the full PDCA section when referring to a requirement. Keep direct links to individual requirements in the table of contents only.
+
 ## 4. Requirement Structure
 
 Every requirement must follow the same four-section structure.
