@@ -12,12 +12,12 @@ Developers who follow this standard can display the Human-Led AI badge in their 
 
 Badge:
 
-![Human-Led AI](https://img.shields.io/badge/Human--Led-AI-2ea44f?style=for-the-badge)
+[![Human-Led AI](https://img.shields.io/badge/Human--Led-AI-2ea44f?style=for-the-badge)](https://github.com/human-led-ai/standard)
 
 Code:
 
 ```markdown
-![Human-Led AI](https://img.shields.io/badge/Human--Led-AI-2ea44f?style=for-the-badge)
+[![Human-Led AI](https://img.shields.io/badge/Human--Led-AI-2ea44f?style=for-the-badge)](https://github.com/human-led-ai/standard)
 ```
 
 # PRINCIPLES AND REQUIREMENTS
