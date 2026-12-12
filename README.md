@@ -25,6 +25,7 @@ This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles a
 
 - [Planning (PLAN)](#planning-plan)
 - [Implementation (DO)](#implementation-do)
+  - [IMP-01 - Planning and Research](#imp-01---planning-and-research)
 - [Testing (CHECK)](#testing-check)
   - [TST-01 - Operating Systems and Platforms](#tst-01---operating-systems-and-platforms)
   - [TST-02 - Automated Testing](#tst-02---automated-testing)
@@ -32,6 +33,28 @@ This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles a
 - [Improvement (ACT)](#improvement-act)
 
 ## Planning (PLAN)
+
+### IMP-01 - Planning and Research
+
+**Objective**
+
+Ensure that implementation decisions are based on actual software requirements rather than simply achieving a working solution.
+
+**Requirement**
+
+Before implementing a new feature or a significant change, developers must research and evaluate relevant implementation approaches, with or without the support of AI. Developers must understand why a solution has been selected and ensure that it fits its intended purpose, considering aspects such as performance, scalability, complexity and maintainability.
+
+**Implementation**
+
+Rather than directly asking AI to implement a feature, developers should first explore alternative solutions and evaluate their advantages, limitations and trade-offs.
+
+For example, when implementing persistent data storage, developers should consider the expected amount of data, retrieval speed and complexity. A simple file, a database or an indexed storage solution may be appropriate depending on these requirements.
+
+The level of research should be proportional to the complexity and impact of the implementation.
+
+**Rationale**
+
+A working solution is not necessarily an appropriate solution. AI can generate functional code without fully understanding the context or long-term requirements of the software. Researching and evaluating alternatives helps prevent poor architectural decisions, performance issues and unnecessary technical debt, while ensuring that humans remain in control of implementation decisions.
 
 ## Implementation (DO)
 
