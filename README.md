@@ -21,6 +21,10 @@ Code:
 
 # PRINCIPLES AND REQUIREMENTS
 
+- [Testing](#testing)
+- [TST-01 - Operating Systems and Platforms](#tst-01---operating-systems-and-platforms)
+
+
 ## Testing
 
 ### TST-01 - Operating Systems and Platforms
