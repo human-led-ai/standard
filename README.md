@@ -28,12 +28,14 @@ This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles a
   - [PLN-01 - Planning and Research](#pln-01---planning-and-research)
   - [PLN-02 - Planning for Quality](#pln-02---planning-for-quality)
 - [Implementation (DO)](#implementation-do)
+  - [IMP-01 - Human Review of Implementation](#imp-01---human-review-of-implementation)
 - [Testing (CHECK)](#testing-check)
   - [TST-01 - Operating Systems and Platforms](#tst-01---operating-systems-and-platforms)
   - [TST-02 - Automated Testing](#tst-02---automated-testing)
   - [TST-03 - Manual Testing](#tst-03---manual-testing)
   - [TST-04 - Performance, Scalability and Stress Testing](#tst-04---performance-scalability-and-stress-testing)
   - [TST-05 - Security Testing](#tst-05---security-testing)
+  - [TST-06 - Automated Test Tools and Workflows](#tst-06---automated-test-tools-and-workflows)
 - [Improvement (ACT)](#improvement-act)
   - [ACT-01 - Bug Fixing and User Reports](#act-01---bug-fixing-and-user-reports)
   - [ACT-02 - Issue Template](#act-02---issue-template)
@@ -93,6 +95,33 @@ Start with what the feature changes, then trace which parts of your app share th
 A small change to a shared rule can cause several bugs in places that seem unrelated. AI may focus on the feature described in a prompt and miss dependencies elsewhere in the software.
 
 ## Implementation (DO)
+
+### IMP-01 - Human Review of Implementation
+
+**Objective**
+
+Keep developers in control by making sure they understand how changes work and why they were built that way.
+
+**Requirement**
+
+Developers must personally review each implementation before accepting it, including changes made with AI. They must understand the change as a whole and be able to explain how the main parts work together, why important decisions were made and which other features could be affected. They must update or remove comments that the change makes inaccurate.
+
+Developers may let AI finish an agreed change before reviewing it.
+
+**Implementation**
+
+Ask AI to walk you through what it built in plain language and point you to the files that matter. Follow up on decisions you don't understand. Use the explanation and the code to decide whether to accept the change or ask for a simpler approach.
+
+- **Imports and dependencies.** Why is this import or new library needed? Ask what it brings in indirectly, which parts of the app will rely on it and whether the project already has code that can do the job.
+- **Duplicated behaviour.** Does the same rule live in more than one place? Ask whether the paths that follow it can share one implementation.
+- **File responsibilities.** Why was this code put in this file? If a file handles requests, selects tracks and saves playlists, ask how those responsibilities could be made easier to test and change.
+- **Comments.** Keep comments that explain decisions or constraints. Ask AI to flag comments that repeat the code or no longer describe what it does.
+
+> Walk me through playlist export in my app, from the preview to the saved playlist. Show me which file handles each step. Why did you add a library to write the playlist? What else does it bring in, and could code I already have do the job? Show me where the preview and the export job get their track selection rules. Flag any file taking on unrelated work and any comments that no longer match the code.
+
+**Rationale**
+
+AI can produce code that works for the immediate task and leaves the next change harder to make. Duplicated rules can drift apart, indirect dependencies can hide what a change affects, and stale comments can mislead both you and AI during future edits.
 
 ## Testing (CHECK)
 
@@ -237,6 +266,38 @@ Developers must validate the findings. AI-based security reviews alone must not 
 **Rationale**
 
 AI may generate functional code without properly considering its security implications. Combining AI-assisted analysis with established security testing methods and human validation reduces the risk of introducing vulnerabilities.
+
+### TST-06 - Automated Test Tools and Workflows
+
+**Objective**
+
+Make automated tests and code quality checks easy to run again and their results easy to understand.
+
+**Requirement**
+
+Developers may choose automated testing and code quality tools that suit their project. They may run checks locally, through continuous integration (CI), or both.
+
+**Implementation**
+
+If you're unsure where to start, pick one check you can run locally. A short note with the setup, the command and where to see the result makes it easier to run again.
+
+You may find these tools useful for different kinds of checks.
+
+- **pytest** may help if you want to test Python functions or check how parts of a Python app work together.
+- **Playwright** may help if you want to check what happens when someone uses your app in a browser.
+- **GitHub Actions** is an option if you want to run your test commands automatically when you open or update a pull request.
+
+You may also run code quality checks alongside tests. These tools examine the source code and point you to places worth reviewing.
+
+- **Ruff or Flake8** for lint checks such as unused imports and undefined names. With Ruff, you can start with `ruff check`.
+- **mypy** for type checks, such as spotting when code passes a number to a function that expects text.
+- **SonarQube Cloud** for spotting duplicated code and functions that may be hard to follow.
+
+> I'm testing book reservations in my Python library app. I want to check the reservation rules and see whether a member can find and reserve a book in the browser. Would pytest and Playwright fit those checks? Show me how I could run the tests and Ruff locally, and explain when adding GitHub Actions would help.
+
+**Rationale**
+
+Tests that rely on undocumented setup can give different results on different machines. Clear reports help you tell whether a feature failed, a test was skipped or the test environment failed to start.
 
 ## Improvement (ACT)
 

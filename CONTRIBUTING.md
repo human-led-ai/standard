@@ -76,6 +76,7 @@ Avoid repeating the Objective or Requirement sections.
 
 The following terms must be used consistently:
 
-| Term           | Meaning                   |
-| -------------- | ------------------------- |
-| **MUST** | A mandatory condition for |
+| Term     | Meaning                                 |
+| -------- | --------------------------------------- |
+| **MUST** | A mandatory condition for compliance.   |
+| **MAY**  | An optional action or permitted choice. |
