@@ -18,3 +18,27 @@ Code:
 ```markdown
 ![Human-Led AI](https://img.shields.io/badge/Human--Led-AI-2ea44f?style=for-the-badge)
 ```
+
+# PRINCIPLES AND REQUIREMENTS
+
+## Testing
+
+### TST-01 - Operating Systems and Platforms
+
+**Objective**
+
+Ensure software compatibility and stability across all supported operating systems, architectures and hardware platforms.
+
+**Requirement**
+
+Software must be tested on all officially supported operating systems (Linux, Windows, macOS, Android, iOS, etc.) and architectures (x86, ARM, etc.) during initial development and whenever a change may affect platform compatibility.
+
+For software targeting specific hardware, such as smartphones, testing across different device models should also be considered.
+
+**Implementation**
+
+Developers can use physical devices, virtual machines, emulators or automated testing environments. The testing approach should be tailored to the supported platforms and the nature of the software.
+
+**Rationale**
+
+A change that works correctly on one platform may introduce regressions on another. Cross-platform testing reduces this risk and ensures a consistent user experience across supported environments.
