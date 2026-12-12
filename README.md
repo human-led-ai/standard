@@ -21,13 +21,21 @@ Code:
 
 # PRINCIPLES AND REQUIREMENTS
 
-- [Testing](#testing)
+This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles and requirements into four areas: Planning (PLAN), Implementation (DO), Testing (CHECK) and Improvement (ACT).
+
+- [Planning (PLAN)](#planning-plan)
+- [Implementation (DO)](#implementation-do)
+- [Testing (CHECK)](#testing-check)
   - [TST-01 - Operating Systems and Platforms](#tst-01---operating-systems-and-platforms)
   - [TST-02 - Automated Testing](#tst-02---automated-testing)
   - [TST-03 - Manual Testing](#tst-03---manual-testing)
+- [Improvement (ACT)](#improvement-act)
 
+## Planning (PLAN)
 
-## Testing
+## Implementation (DO)
+
+## Testing (CHECK)
 
 ### TST-01 - Operating Systems and Platforms
 
@@ -84,3 +92,5 @@ Developers are responsible for defining, maintaining and following a manual test
 **Rationale**
 
 Automated tests only verify predefined scenarios and expectations. Manual testing helps identify unexpected behaviour, usability issues and functional problems that automated tests may not detect. Following a checklist ensures that human validation is consistent, repeatable and does not overlook important functionality.
+
+## Improvement (ACT)
