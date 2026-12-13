@@ -41,14 +41,6 @@ This chapter follows the Plan-Do-Check-Act (PDCA) cycle, organizing principles a
 
 ## Planning (PLAN)
 
-**Objective**
-
-**Requirement**
-
-**Implementation**
-
-**Rationale**
-
 ### PLN-01 - Planning and Research
 
 **Objective**
